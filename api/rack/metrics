@@ -1,0 +1,53 @@
+{
+  "schema": "b8g.rack.metrics.v1",
+  "status": "ok",
+  "cluster": "awesome-os-sovereign-edge",
+  "timestamp": "2026-12-18T00:00:00Z",
+  "abi_version": "B8G-ABI v3",
+  "nodes_online": 4,
+  "nodes_total": 4,
+  "shared_core_mb": 88.69,
+  "duplicate_v8_bytes": 0,
+  "launcher_boot_ms": 4.03,
+  "cloudsync_swap_us": 350,
+  "tab_wipe_us": 233,
+  "ram_demo_fps": 194,
+  "cpu_utilization_pct": 14.2,
+  "memory_used_gb": 6.4,
+  "memory_total_gb": 64.0,
+  "cas_hit_rate_pct": 99.4,
+  "racks": [
+    {
+      "id": "rack-01",
+      "role": "control-plane",
+      "status": "healthy",
+      "temp_c": 38.5,
+      "power_w": 62.0,
+      "uptime_sec": 2592000
+    },
+    {
+      "id": "rack-02",
+      "role": "cas-raid-storage",
+      "status": "healthy",
+      "temp_c": 41.0,
+      "power_w": 78.5,
+      "uptime_sec": 2592000
+    },
+    {
+      "id": "rack-03",
+      "role": "edge-inference",
+      "status": "healthy",
+      "temp_c": 46.2,
+      "power_w": 115.0,
+      "uptime_sec": 2592000
+    },
+    {
+      "id": "rack-04",
+      "role": "ram-demo-compositor",
+      "status": "healthy",
+      "temp_c": 39.8,
+      "power_w": 54.0,
+      "uptime_sec": 2592000
+    }
+  ]
+}

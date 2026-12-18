@@ -1,0 +1,64 @@
+{
+  "models": [
+    {
+      "name": "b8g-xenon-1b:latest",
+      "model": "b8g-xenon-1b:latest",
+      "modified_at": "2026-12-18T00:00:00Z",
+      "size": 642819072,
+      "digest": "sha256:8e4c1b7a9d3f2e50a6c4b1e8f9a0d2c3b4a5e6f708192a3b4c5d6e7f8091a2b3",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "xenon",
+        "families": ["xenon"],
+        "parameter_size": "1.1B",
+        "quantization_level": "Q4_K_M"
+      }
+    },
+    {
+      "name": "b8g-littlebit-0.1b:latest",
+      "model": "b8g-littlebit-0.1b:latest",
+      "modified_at": "2026-12-18T00:00:00Z",
+      "size": 148912128,
+      "digest": "sha256:3f7a2c9e1b4d8f6052a1c3e5d7f9b0a2c4e6f8a0b2d4e6f8a1c3e5d7f9b1d3e5",
+      "details": {
+        "parent_model": "",
+        "format": "b8g-sub1bit",
+        "family": "littlebit",
+        "families": ["littlebit"],
+        "parameter_size": "1.5B",
+        "quantization_level": "0.1-bit"
+      }
+    },
+    {
+      "name": "b8g-zer0q-coder:latest",
+      "model": "b8g-zer0q-coder:latest",
+      "modified_at": "2026-12-18T00:00:00Z",
+      "size": 1932735283,
+      "digest": "sha256:5a9e3c1b7d2f4a680c2e4f6a8b0d2f4e6a8c0e2f4a6b8d0e2f4a6c8e0a2c4e6f",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "zer0q",
+        "families": ["zer0q"],
+        "parameter_size": "3B",
+        "quantization_level": "Q4_K_M"
+      }
+    },
+    {
+      "name": "b8g-atlaskv-embed:latest",
+      "model": "b8g-atlaskv-embed:latest",
+      "modified_at": "2026-12-18T00:00:00Z",
+      "size": 274726912,
+      "digest": "sha256:9c1e3a5b7d9f0a2c4e6f8a0b2d4e6f8a0c2e4f6a8b0d2f4e6a8c0e2f4a6b8d0e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "atlaskv",
+        "families": ["atlaskv"],
+        "parameter_size": "335M",
+        "quantization_level": "F16"
+      }
+    }
+  ]
+}
