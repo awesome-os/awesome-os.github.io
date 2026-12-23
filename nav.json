@@ -1,0 +1,40 @@
+{
+  "$schema": "awesome-os/site-nav/v1",
+  "site": "https://awesome-os.github.io",
+  "canonicalRedirects": {
+    "/b8g.app/": "/b8g-app/index.html",
+    "/b8g.app/index.html": "/b8g-app/index.html"
+  },
+  "topNav": [
+    {
+      "id": "try",
+      "label": "Try It",
+      "href": "https://awesome-os.github.io/cap-desktop/",
+      "zone": "public"
+    },
+    {
+      "id": "play",
+      "label": "Play & Create",
+      "href": "/play/",
+      "zone": "public"
+    },
+    {
+      "id": "learn",
+      "label": "Learn & Stories",
+      "href": "/learn/",
+      "zone": "public"
+    },
+    {
+      "id": "download",
+      "label": "Download",
+      "href": "/download/",
+      "zone": "public"
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering ↗",
+      "href": "/engineering/",
+      "zone": "engineering"
+    }
+  ]
+}

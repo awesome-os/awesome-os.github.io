@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Download — Awesome-OS</title>
+<style>
+  :root {
+    --bg: #050811;
+    --card: rgba(15, 23, 42, 0.72);
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-warm: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+      radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.10), transparent 32%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.55;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+  }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.025em; }
+  h2 { font-size: 22px; margin: 40px 0 14px; letter-spacing: -0.015em; }
+  .lead { font-size: 18px; color: #cbd5e1; max-width: 720px; margin: 0 0 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    text-decoration: none; transition: transform 120ms ease, background 120ms ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #04121d; }
+  .btn-secondary { background: rgba(148, 163, 184, 0.14); color: var(--text); border: 1px solid var(--border); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    display: block; padding: 20px; border-radius: 16px;
+    background: var(--card); border: 1px solid var(--border);
+    text-decoration: none; color: inherit; transition: border-color 140ms ease, transform 140ms ease;
+  }
+  .card:hover { border-color: rgba(56, 189, 248, 0.55); transform: translateY(-2px); }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px;
+    border-radius: 999px; color: var(--accent); background: rgba(56, 189, 248, 0.14);
+    margin-bottom: 10px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; font-size: 14px; color: var(--muted); }
+  .list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+  .list a {
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    padding: 12px 14px; border-radius: 12px;
+    background: rgba(15, 23, 42, 0.56); border: 1px solid var(--border);
+    color: #e2e8f0; text-decoration: none; font-size: 14px;
+  }
+  .list a:hover { border-color: rgba(56, 189, 248, 0.45); color: #fff; }
+  .cat { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  footer {
+    max-width: 1120px; margin: 0 auto; padding: 24px;
+    border-top: 1px solid var(--border); color: var(--muted); font-size: 13px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  }
+  footer a { color: #7dd3fc; text-decoration: none; }
+</style>
+</head>
+<body>
+<awesome-os-nav active="download" src="/nav.json"></awesome-os-nav>
+<main>
+  <span class="eyebrow">Get Awesome-OS</span>
+  <h1>Download</h1>
+  <p class="lead">Verified installers, compiled browser runtimes, and portable desktop previews.</p>
+  <div class="grid"><a class="card" href="https://awesome-os.github.io/installer/"><span class="tag">Recommended</span><h3>OS Installer</h3><p>Declarative installer with verified Ed25519 + SHA-512 bundles.</p></a>
+<a class="card" href="https://awesome-os.github.io/cap-sectium-browser/"><span class="tag">Browser</span><h3>Sectium / Osmium Browser</h3><p>Sovereign Chromium-derived browser with the Lumi TS shell.</p></a>
+<a class="card" href="https://github.com/awesome-os/osmium-browser/releases"><span class="tag">Binaries</span><h3>Osmium Browser Releases</h3><p>Compiled Windows x64 and Linux x64 runtimes with SHA-256 sums.</p></a>
+<a class="card" href="https://github.com/awesome-os/win-omarchy/releases/latest/download/win-omarchy-win64.zip"><span class="tag">Windows</span><h3>Win-Omarchy Desktop ZIP</h3><p>Portable Windows desktop preview archive.</p></a>
+<a class="card" href="https://awesome-os.github.io/cap-desktop/"><span class="tag">No Install</span><h3>Live Browser Desktop</h3><p>Try Win3.11, Classic95, and Liquid Glass modes instantly.</p></a></div>
+</main>
+<footer>
+  <span>Awesome-OS · Built to stay fast, readable, and self-contained.</span>
+  <span><a href="/">Home</a> · <a href="/play/">Play &amp; Create</a> · <a href="/learn/">Learn &amp; Stories</a> · <a href="/download/">Download</a> · <a href="/engineering/">Engineering Zone</a></span>
+</footer>
+<script src="/nav.js"></script>
+</body>
+</html>

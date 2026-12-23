@@ -25,6 +25,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build unified navigation & zone overview pages
+        run: |
+          node scripts/build-site-index.mts
+          node --test tests/site-index.test.mts
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact
