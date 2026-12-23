@@ -1,0 +1,100 @@
+<svg id="asset-dragon-crest" viewBox="0 0 400 360" width="400" height="360" xmlns="http://www.w3.org/2000/svg"><defs>
+    <!-- Crystal White & Prismatic Gradients -->
+    <linearGradient id="crystal-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+
+    <linearGradient id="crystal-mid" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+
+    <linearGradient id="crystal-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+
+    <linearGradient id="prism-spectrum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="25%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="75%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+
+    <linearGradient id="prism-beam" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#38bdf8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="obsidian-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161b26"/>
+      <stop offset="50%" stop-color="#0d1118"/>
+      <stop offset="100%" stop-color="#07090e"/>
+    </linearGradient>
+
+    <radialGradient id="white-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="green-dragon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <linearGradient id="red-dragon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+
+    <linearGradient id="purple-dragon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8b4fe"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+
+    <filter id="prism-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="pcb-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.6"/>
+      <path d="M 10 0 L 10 15 L 25 30 L 40 30" fill="none" stroke="#334155" stroke-width="0.8" opacity="0.5"/>
+      <circle cx="10" cy="15" r="1.5" fill="#475569"/>
+      <circle cx="25" cy="30" r="1.5" fill="#475569"/>
+    </pattern>
+  </defs>
+            <circle cx="200" cy="180" r="155" fill="url(#white-halo)"/>
+            <g transform="translate(200, 175)" filter="url(#prism-glow)">
+              <polygon points="-24,-22 -145,-115 -115,-45" fill="url(#crystal-bright)" stroke="#ffffff" stroke-width="0.7"/>
+              <polygon points="-145,-115 -175,-55 -115,-45" fill="url(#crystal-mid)"/>
+              <polygon points="-115,-45 -165,-10 -95,-5" fill="url(#crystal-shadow)"/>
+              <polygon points="-95,-5 -135,35 -65,18" fill="url(#crystal-mid)"/>
+              <polygon points="-24,-22 -115,-45 -65,18" fill="url(#crystal-bright)"/>
+              <polygon points="24,-22 145,-115 115,-45" fill="url(#crystal-bright)" stroke="#ffffff" stroke-width="0.7"/>
+              <polygon points="145,-115 175,-55 115,-45" fill="url(#crystal-mid)"/>
+              <polygon points="115,-45 165,-10 95,-5" fill="url(#crystal-shadow)"/>
+              <polygon points="95,-5 135,35 65,18" fill="url(#crystal-mid)"/>
+              <polygon points="24,-22 115,-45 65,18" fill="url(#crystal-bright)"/>
+              <polygon points="0,-125 -18,-88 0,-75 18,-88" fill="#ffffff"/>
+              <polygon points="-18,-88 -34,-118 -10,-98" fill="url(#crystal-bright)"/>
+              <polygon points="18,-88 34,-118 10,-98" fill="url(#crystal-mid)"/>
+              <polygon points="-18,-88 -42,-72 -12,-66" fill="url(#crystal-bright)"/>
+              <polygon points="0,-75 -20,-30 0,-15 20,-30" fill="url(#crystal-mid)"/>
+              <polygon points="0,-35 -36,10 0,65 36,10" fill="#ffffff" stroke="url(#prism-spectrum)" stroke-width="1.4"/>
+              <polygon points="0,-6 -14,12 0,30 14,12" fill="url(#prism-spectrum)"/>
+              <polygon points="-22,42 -48,78 -18,74" fill="url(#crystal-bright)"/>
+              <polygon points="22,42 48,78 18,74" fill="url(#crystal-mid)"/>
+              <polygon points="0,65 -24,108 0,145 24,108" fill="url(#crystal-bright)"/>
+              <polygon points="0,145 -32,168 0,185 16,162" fill="url(#crystal-mid)"/>
+            </g>
+          </svg>

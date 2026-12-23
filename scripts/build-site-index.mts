@@ -160,6 +160,20 @@ function pageShell(opts: {
     line-height: 1.55;
   }
   main { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 340px);
+    gap: 32px; align-items: center; margin-bottom: 24px;
+  }
+  .hero-art {
+    display: flex; justify-content: center; align-items: center; padding: 18px;
+    border-radius: 20px; border: 1px solid var(--border);
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.55) 70%);
+  }
+  .hero-art img {
+    width: 100%; max-width: 300px; height: auto;
+    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+  }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } .hero-art { order: -1; } }
   .eyebrow {
     display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
     text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
@@ -246,12 +260,22 @@ export function generateSiteFiles(config: SiteNavConfig, manifest: PagesManifest
     activeNav: '',
     eyebrow: 'Open Desktop & Learning Ecosystem',
     heading: 'A fast, honest desktop you can try right in your browser.',
-    lead: 'Explore a live desktop, play 3D worlds, read stories for curious minds, or dive into the full systems engineering hub.',
+    lead: 'Explore a live desktop, play 3D worlds, read stories for curious minds, or dive into the full Chromium + V8 savings & systems engineering hub.',
     body: `
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://awesome-os.github.io/cap-desktop/">Try Live Desktop</a>
-        <a class="btn btn-secondary" href="/download/">Download Installer &amp; Browser</a>
-        <a class="btn btn-secondary" href="/engineering/">Open Engineering Zone ↗</a>
+      <div class="hero">
+        <div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://awesome-os.github.io/cap-desktop/">Try Live Desktop</a>
+            <a class="btn btn-secondary" href="/download/">Download Installer &amp; Browser</a>
+            <a class="btn btn-secondary" href="/engineering/chromium-v8-savings.html">Chromium + V8 Savings →</a>
+          </div>
+          <p style="color:#94a3b8;font-size:15px;margin:0">
+            One shared Chromium + V8 core powering browsers, desktop apps, and 3D worlds — with the original architecture showcase, DLL savings, and ROI proofs preserved inside the <a href="/engineering/" style="color:#7dd3fc">Engineering Zone</a>.
+          </p>
+        </div>
+        <div class="hero-art">
+          <img src="/assets/dragon-crest.svg" alt="Awesome-OS White Dragon Crest" />
+        </div>
       </div>
       <h2>Pick Your Starting Point</h2>
       ${renderCards([

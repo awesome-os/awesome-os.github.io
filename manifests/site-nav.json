@@ -47,6 +47,7 @@
     },
     "engineering": {
       "controlPlane": [
+        { "title": "Chromium + V8 DLL Savings & Showcase", "href": "/engineering/chromium-v8-savings.html", "tag": "Featured", "desc": "Full original Nine-Ecosystem architecture, Chrome DLL savings, C*-Arithmetic ROI, and Offscreen RAM demos." },
         { "title": "Org Control Plane & DAG", "href": "https://awesome-os.github.io/infra/", "desc": "37-repo acyclic dependency graph, DEPS.json, and audit dashboard." },
         { "title": "Central RELEASES.md", "href": "https://github.com/awesome-os/infra/blob/main/RELEASES.md", "desc": "All 21 repos, 56 releases, and 916 assets mapped to SemVer-Triplets." },
         { "title": "DLL / Shard Version Ledger", "href": "https://github.com/awesome-os/infra/blob/main/manifests/dll-versions.json", "desc": "671 SHA-256-pinned binaries and layers across platforms." },
