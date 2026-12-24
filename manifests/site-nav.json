@@ -57,7 +57,7 @@
         { "title": "Raw CAS v11 Index (JSON)", "href": "https://awesome-os.github.io/holo-v11/cas/v11/index.json", "desc": "Machine-readable CAS index feed." }
       ],
       "architecture": [
-        { "title": "UGDF Protocol Spec v1", "href": "https://github.com/awesome-os/UGDF", "tag": "Graphics ABI", "desc": "Universal Graphics dF specification, 64-byte frame header, lock-free ring, and flight recorder." },
+        { "title": "UGDF Protocol Spec v1", "href": "/engineering/ugdf.html", "tag": "Graphics ABI", "desc": "Universal Graphics dF specification, 64-byte frame header, lock-free ring, and flight recorder." },
         { "title": "react-native-ugdf", "href": "https://github.com/awesome-os/react-native-ugdf", "tag": "UI Runtime", "desc": "React Native reconciler & primitives targeting UGDF / HyperScaler-WebGPU." },
         { "title": "Osmium Compositor", "href": "https://github.com/awesome-os/Osmium", "tag": "Display", "desc": "Deterministic 2D/3D compositor over UGDF_WM_SLAB_V1 and SectiumSurface." },
         { "title": "4 Outer Zones & abi/boot.abi", "href": "https://github.com/awesome-os/buildchain/blob/main/docs/architecture/four-zones.md", "desc": "Zone 1 boot/, Zone 2 runtime OS, Zone 3 toolchain/, Zone 4 products/." },

@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>UGDF Protocol Spec v1 — Awesome-OS Engineering</title>
+<meta name="description" content="Interactive 64-byte UGDF 1.0 Frame Header visualizer, MODE 0x01–0x08 reference, and UGDF_WM_SLAB_V1 + SectiumSurface architecture." />
+<style>
+  :root {
+    --bg: #050811;
+    --card: rgba(15, 23, 42, 0.72);
+    --card-strong: rgba(15, 23, 42, 0.88);
+    --border: rgba(148, 163, 184, 0.18);
+    --border-hi: rgba(56, 189, 248, 0.55);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-warm: #fbbf24;
+    --emerald: #4ade80;
+    --violet: #c084fc;
+    --rose: #fb7185;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+      radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.10), transparent 32%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.55;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    margin-bottom: 20px; transition: color 120ms ease;
+  }
+  .back-link:hover { color: var(--text); }
+  h1 { font-size: clamp(30px, 4.8vw, 48px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.025em; }
+  h2 { font-size: 22px; margin: 44px 0 10px; letter-spacing: -0.015em; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .lead { font-size: 17px; color: #cbd5e1; max-width: 760px; margin: 0 0 24px; }
+  .section-sub { font-size: 14px; color: var(--muted); margin: 0 0 18px; max-width: 780px; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .pill {
+    font-family: var(--mono); font-size: 12px; color: #e2e8f0;
+    padding: 5px 11px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border);
+  }
+  .pill strong { color: var(--accent); font-weight: 600; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 20px;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* 64-byte Header Interactive Grid */
+  .half-label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+    margin: 14px 0 8px;
+  }
+  .half-label:first-child { margin-top: 0; }
+  .byte-ruler {
+    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px; margin-bottom: 6px;
+    font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: center;
+  }
+  .byte-row {
+    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px; margin-bottom: 6px;
+  }
+  .field-btn {
+    appearance: none; -webkit-appearance: none;
+    text-align: left; cursor: pointer;
+    border-radius: 10px; padding: 9px 10px;
+    border: 1px solid var(--border);
+    background: rgba(30, 41, 59, 0.55);
+    color: var(--text); font-family: var(--mono);
+    transition: transform 120ms ease, border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+    min-width: 0;
+  }
+  .field-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(56, 189, 248, 0.6);
+    background: rgba(30, 41, 59, 0.85);
+  }
+  .field-btn.selected {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.18);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .field-btn.g-frame { border-left: 3px solid var(--accent); }
+  .field-btn.g-route { border-left: 3px solid var(--violet); }
+  .field-btn.g-time  { border-left: 3px solid var(--emerald); }
+  .field-btn.g-sec   { border-left: 3px solid var(--accent-warm); }
+  .field-name {
+    display: block; font-size: 12px; font-weight: 700;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .field-meta {
+    display: block; font-size: 10px; color: var(--muted); margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .span-1 { grid-column: span 1; }
+  .span-2 { grid-column: span 2; }
+  .span-4 { grid-column: span 4; }
+  .span-8 { grid-column: span 8; }
+
+  @media (max-width: 720px) {
+    .byte-ruler { display: none; }
+    .byte-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .span-8 { grid-column: span 4; }
+    .span-4 { grid-column: span 4; }
+    .span-2 { grid-column: span 2; }
+    .span-1 { grid-column: span 2; }
+  }
+
+  .inspector {
+    margin-top: 16px; padding: 16px 18px; border-radius: 14px;
+    background: rgba(5, 8, 17, 0.72); border: 1px solid rgba(56, 189, 248, 0.32);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; align-items: start;
+  }
+  @media (max-width: 680px) { .inspector { grid-template-columns: 1fr; } }
+  .insp-title { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--accent); margin: 0 0 4px; }
+  .insp-role { font-size: 14px; color: #e2e8f0; margin: 0; }
+  .insp-kv { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kv {
+    font-family: var(--mono); font-size: 11px; padding: 5px 10px;
+    border-radius: 8px; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+    color: var(--muted); white-space: nowrap;
+  }
+  .kv strong { color: var(--text); }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px;
+    font-size: 12px; color: var(--muted);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* MODE 0x01 - 0x08 strip */
+  .mode-strip {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px; margin-top: 14px;
+  }
+  .mode-card {
+    text-align: left; cursor: pointer; font-family: inherit; color: inherit;
+    padding: 12px 14px; border-radius: 12px;
+    background: rgba(15, 23, 42, 0.62); border: 1px solid var(--border);
+    transition: border-color 120ms ease, transform 120ms ease, background 120ms ease;
+  }
+  .mode-card:hover { border-color: rgba(56, 189, 248, 0.5); transform: translateY(-1px); }
+  .mode-card.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
+  .mode-code {
+    display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700;
+    color: var(--accent-warm); background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.3); padding: 2px 7px; border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .mode-name { display: block; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text); }
+  .mode-desc { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  /* Slab + SectiumSurface */
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+
+  .zlayer-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 8px; }
+  .zlayer-list li {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: center;
+    padding: 9px 12px; border-radius: 10px;
+    background: rgba(5, 8, 17, 0.55); border: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .z-idx {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; text-align: center;
+    color: var(--emerald); background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.3); padding: 3px 0; border-radius: 6px;
+  }
+  .z-name { font-family: var(--mono); font-size: 12px; color: var(--text); font-weight: 600; }
+  .z-desc { color: var(--muted); font-size: 12px; display: block; }
+
+  .code-wrap { position: relative; }
+  .code-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; border-radius: 12px 12px 0 0;
+    background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border); border-bottom: 0;
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+  }
+  .copy-btn {
+    appearance: none; -webkit-appearance: none; cursor: pointer;
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    color: var(--accent); background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 4px 10px; border-radius: 999px; transition: background 120ms ease;
+  }
+  .copy-btn:hover { background: rgba(56, 189, 248, 0.24); }
+  pre {
+    margin: 0; padding: 16px; overflow-x: auto;
+    border-radius: 0 0 12px 12px;
+    background: rgba(5, 8, 17, 0.88); border: 1px solid var(--border);
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.55; color: #e2e8f0;
+  }
+  .tk-kw { color: #c084fc; }
+  .tk-tag { color: #38bdf8; }
+  .tk-str { color: #4ade80; }
+  .tk-attr { color: #fbbf24; }
+  .tk-cm { color: #64748b; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .card {
+    display: block; padding: 18px; border-radius: 16px;
+    background: var(--card); border: 1px solid var(--border);
+    text-decoration: none; color: inherit;
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+  .card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px;
+    border-radius: 999px; color: var(--accent); background: rgba(56, 189, 248, 0.14);
+    margin-bottom: 9px;
+  }
+  .card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  footer {
+    max-width: 1120px; margin: 0 auto; padding: 24px;
+    border-top: 1px solid var(--border); color: var(--muted); font-size: 13px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  }
+  footer a { color: #7dd3fc; text-decoration: none; }
+</style>
+</head>
+<body>
+<awesome-os-nav active="engineering" src="/nav.json"></awesome-os-nav>
+<main>
+  <a class="back-link" href="/engineering/">← Back to Engineering Zone</a>
+  <span class="eyebrow">Graphics ABI · Zero-Copy Wire Protocol</span>
+  <h1>UGDF Protocol Spec v1</h1>
+  <p class="lead">
+    The Universal Graphics &amp; Disaggregated Fabric (UGDF 1.0) defines a single 64-byte cache-line-aligned frame header, a MESI-isolated lock-free ring (<code>"UGR1"</code>), and the <code>UGDF_WM_SLAB_V1</code> SoA element tree that connects <code>react-native-ugdf</code>, <code>OsmiumCompositor</code>, and <code>SectiumSurface</code>.
+  </p>
+  <div class="pill-row">
+    <span class="pill"><strong>Magic</strong> 0x46444755 ("UGDF")</span>
+    <span class="pill"><strong>Ring</strong> "UGR1" · 192 B (3 cache lines)</span>
+    <span class="pill"><strong>Slab</strong> UGDF_WM_SLAB_V1 ("WMS1")</span>
+    <span class="pill"><strong>Header</strong> 64 B · 1 cache line</span>
+    <span class="pill"><strong>Modes</strong> 0x01 – 0x08</span>
+  </div>
+
+  <h2>Interactive 64-Byte Frame Header</h2>
+  <p class="section-sub">
+    Click any field in the 64-byte <code>ugdf_wire_header_t</code> grid (8 bytes per row, split into two 32-byte halves) to inspect its byte offset, size, type, and protocol role.
+  </p>
+  <div class="panel">
+    <div class="half-label">
+      <span>Half 0 (0x00 – 0x1F) · Routing, Framing, Capability &amp; Sequence</span>
+      <span>32 bytes</span>
+    </div>
+    <div class="byte-ruler" aria-hidden="true">
+      <span>+0</span><span>+1</span><span>+2</span><span>+3</span><span>+4</span><span>+5</span><span>+6</span><span>+7</span>
+    </div>
+
+    <div class="byte-row">
+      <button type="button" class="field-btn span-4 g-frame" data-field="magic">
+        <span class="field-name">magic</span><span class="field-meta">0x00 · 4B · uint32</span>
+      </button>
+      <button type="button" class="field-btn span-1 g-frame" data-field="ver">
+        <span class="field-name">ver</span><span class="field-meta">0x04 · 1B</span>
+      </button>
+      <button type="button" class="field-btn span-1 g-frame" data-field="mode">
+        <span class="field-name">mode</span><span class="field-meta">0x05 · 1B</span>
+      </button>
+      <button type="button" class="field-btn span-2 g-frame" data-field="flags">
+        <span class="field-name">flags</span><span class="field-meta">0x06 · 2B · uint16</span>
+      </button>
+    </div>
+
+    <div class="byte-row">
+      <button type="button" class="field-btn span-4 g-frame" data-field="ext_len">
+        <span class="field-name">ext_len</span><span class="field-meta">0x08 · 4B · uint32</span>
+      </button>
+      <button type="button" class="field-btn span-4 g-frame" data-field="payload_len">
+        <span class="field-name">payload_len</span><span class="field-meta">0x0C · 4B · uint32</span>
+      </button>
+    </div>
+
+    <div class="byte-row">
+      <button type="button" class="field-btn span-4 g-route" data-field="stream_id">
+        <span class="field-name">stream_id</span><span class="field-meta">0x10 · 4B · uint32</span>
+      </button>
+      <button type="button" class="field-btn span-4 g-route" data-field="frame_seq">
+        <span class="field-name">frame_seq</span><span class="field-meta">0x14 · 4B · uint32</span>
+      </button>
+    </div>
+
+    <div class="byte-row">
+      <button type="button" class="field-btn span-8 g-sec" data-field="sink_cap_id">
+        <span class="field-name">sink_cap_id</span><span class="field-meta">0x18 · 8B · uint64</span>
+      </button>
+    </div>
+
+    <div class="half-label">
+      <span>Half 1 (0x20 – 0x3F) · Timing, Geometry, Format &amp; Integrity</span>
+      <span>32 bytes</span>
+    </div>
+
+    <div class="byte-row">
+      <button type="button" class="field-btn span-8 g-time" data-field="pts_ns">
+        <span class="field-name">pts_ns</span><span class="field-meta">0x20 · 8B · uint64</span>
+      </button>
+    </div>
+
+    <div class="byte-row">
+      <button type="button" class="field-btn span-4 g-time" data-field="echo_frame_seq">
+        <span class="field-name">echo_frame_seq</span><span class="field-meta">0x28 · 4B · uint32</span>
+      </button>
+      <button type="button" class="field-btn span-2 g-route" data-field="width">
+        <span class="field-name">width</span><span class="field-meta">0x2C · 2B</span>
+      </button>
+      <button type="button" class="field-btn span-2 g-route" data-field="height">
+        <span class="field-name">height</span><span class="field-meta">0x2E · 2B</span>
+      </button>
+    </div>
+
+    <div class="byte-row">
+      <button type="button" class="field-btn span-1 g-route" data-field="color">
+        <span class="field-name">color</span><span class="field-meta">0x30 · 1B</span>
+      </button>
+      <button type="button" class="field-btn span-1 g-route" data-field="tile">
+        <span class="field-name">tile</span><span class="field-meta">0x31 · 1B</span>
+      </button>
+      <button type="button" class="field-btn span-2 g-time" data-field="seq_ext">
+        <span class="field-name">seq_ext</span><span class="field-meta">0x32 · 2B · uint16</span>
+      </button>
+      <button type="button" class="field-btn span-4 g-sec" data-field="header_crc32">
+        <span class="field-name">header_crc32</span><span class="field-meta">0x34 · 4B · uint32</span>
+      </button>
+    </div>
+
+    <div class="byte-row">
+      <button type="button" class="field-btn span-8 g-sec" data-field="auth_tag64">
+        <span class="field-name">auth_tag64</span><span class="field-meta">0x38 · 8B · uint64</span>
+      </button>
+    </div>
+
+    <div class="inspector" id="field-inspector" aria-live="polite">
+      <div>
+        <div class="insp-title" id="insp-name">magic</div>
+        <p class="insp-role" id="insp-role">Protocol magic bytes identifying a UGDF 1.0 frame header: 0x46444755 ("UGDF" little-endian).</p>
+      </div>
+      <div class="insp-kv">
+        <span class="kv">Offset: <strong id="insp-offset">0x00–0x03</strong></span>
+        <span class="kv">Size: <strong id="insp-size">4 bytes</strong></span>
+        <span class="kv">Type: <strong id="insp-type">uint32_t</strong></span>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--accent)"></i> Framing</span>
+      <span><i class="swatch" style="background:var(--violet)"></i> Routing &amp; Geometry</span>
+      <span><i class="swatch" style="background:var(--emerald)"></i> Timing &amp; Pacing</span>
+      <span><i class="swatch" style="background:var(--accent-warm)"></i> Capability &amp; Integrity</span>
+    </div>
+  </div>
+
+  <h2>MODE 0x01 – 0x08 Reference Strip</h2>
+  <p class="section-sub">
+    The single-byte <code>mode</code> field at offset <code>0x05</code> multiplexes all display, input, topology, audio, and IPC traffic over one uniform 64-byte header. Click a mode to highlight <code>mode</code> in the header inspector.
+  </p>
+  <div class="mode-strip" id="mode-strip"></div>
+
+  <h2>UGDF_WM_SLAB_V1 &amp; SectiumSurface</h2>
+  <p class="section-sub">
+    <code>UGDF_WM_SLAB_V1</code> (magic <code>"WMS1"</code>) stores up to 4,096 UI/compositor elements in a flat Structure-of-Arrays <code>SharedArrayBuffer</code> with zero GC allocations during layout or hit-testing. <code>react-native-ugdf</code> maps its reconciler directly to these slots, rendering <code>&lt;SectiumSurface /&gt;</code> as <code>ElementKind.SURFACE</code> (<code>4</code>) inside <code>OsmiumCompositor</code>.
+  </p>
+  <div class="two-col">
+    <div class="panel">
+      <h3>6 Canonical Z-Layers</h3>
+      <ul class="zlayer-list">
+        <li><span class="z-idx">Z0</span><div><span class="z-name">BACKGROUND_WALL</span><span class="z-desc">Plane 0 live shader / 4-MIP blur pyramid</span></div></li>
+        <li><span class="z-idx">Z1</span><div><span class="z-name">WINDOW_TILED</span><span class="z-desc">Master-stack, BSP, columns, or monocle layout</span></div></li>
+        <li><span class="z-idx">Z2</span><div><span class="z-name">WINDOW_FLOATING</span><span class="z-desc">Modals, PiP viewports, and popovers</span></div></li>
+        <li><span class="z-idx">Z3</span><div><span class="z-name">SHELL_BAR_DOCK</span><span class="z-desc">Auto-carves monitor work_area for panels &amp; docks</span></div></li>
+        <li><span class="z-idx">Z4</span><div><span class="z-name">OVERLAY_TOP</span><span class="z-desc">Click-through frosted glass and launchers</span></div></li>
+        <li><span class="z-idx">Z5</span><div><span class="z-name">CURSOR_HW</span><span class="z-desc">Plane 2 zero-latency hardware sprite</span></div></li>
+      </ul>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span>react-native-ugdf · SectiumSurface inside OsmiumCompositor</span>
+        <button type="button" class="copy-btn" id="copy-snippet">Copy</button>
+      </div>
+<pre><code id="snippet-code"><span class="tk-kw">import</span> { <span class="tk-tag">SectiumSurface</span> } <span class="tk-kw">from</span> <span class="tk-str">'react-native-ugdf'</span>;
+
+<span class="tk-cm">// Mounted as ElementKind.SURFACE (4) in UGDF_WM_SLAB_V1</span>
+<span class="tk-cm">// Composited onto OsmiumCompositor with zero-copy ring flip</span>
+<span class="tk-kw">export function</span> BrowserWindow() {
+  <span class="tk-kw">return</span> (
+    &lt;<span class="tk-tag">SectiumSurface</span>
+      <span class="tk-attr">url</span>=<span class="tk-str">"sectium://newtab"</span>
+      <span class="tk-attr">shellMode</span>=<span class="tk-str">"lumi-ts-shell"</span>
+    /&gt;
+  );
+}</code></pre>
+    </div>
+  </div>
+
+  <h2>Related Repositories &amp; Docs</h2>
+  <div class="grid">
+    <a class="card" href="https://github.com/awesome-os/UGDF">
+      <span class="tag">Spec &amp; Wire</span>
+      <h3>awesome-os/UGDF</h3>
+      <p>Protocol specification, 64-byte header, UGR1 ring, and flight recorder.</p>
+    </a>
+    <a class="card" href="https://github.com/awesome-os/react-native-ugdf">
+      <span class="tag">UI Runtime</span>
+      <h3>react-native-ugdf</h3>
+      <p>React Native reconciler and primitives targeting UGDF / HyperScaler-WebGPU.</p>
+    </a>
+    <a class="card" href="https://github.com/awesome-os/Osmium">
+      <span class="tag">Compositor</span>
+      <h3>awesome-os/Osmium</h3>
+      <p>Deterministic 2D/3D compositor over UGDF_WM_SLAB_V1 and SectiumSurface.</p>
+    </a>
+    <a class="card" href="https://github.com/awesome-os/cap-sectium-browser">
+      <span class="tag">Browser</span>
+      <h3>cap-sectium-browser</h3>
+      <p>Sovereign Chromium-derived browser hosting the Lumi TS shell surface.</p>
+    </a>
+    <a class="card" href="/engineering/">
+      <span class="tag">Portal</span>
+      <h3>Engineering Zone</h3>
+      <p>Return to the Awesome-OS architecture, control plane, and engineering log.</p>
+    </a>
+  </div>
+</main>
+<footer>
+  <span>Awesome-OS · Built to stay fast, readable, and self-contained.</span>
+  <span><a href="/">Home</a> · <a href="/play/">Play &amp; Create</a> · <a href="/learn/">Learn &amp; Stories</a> · <a href="/download/">Download</a> · <a href="/engineering/">Engineering Zone</a></span>
+</footer>
+<script src="/nav.js" defer></script>
+<script>
+(() => {
+  'use strict';
+
+  const FIELDS = {
+    magic: { name: 'magic', offset: '0x00–0x03', size: '4 bytes', type: 'uint32_t', role: 'Protocol magic bytes identifying a UGDF 1.0 frame header: 0x46444755 ("UGDF" little-endian).' },
+    ver: { name: 'ver', offset: '0x04', size: '1 byte', type: 'uint8_t', role: 'UGDF wire protocol version (currently 1).' },
+    mode: { name: 'mode', offset: '0x05', size: '1 byte', type: 'uint8_t (ugdf_mode_t)', role: 'Multiplexed frame mode selector from 0x01 (LOCAL_CMA) through 0x08 (PERIPHERAL_IPC).' },
+    flags: { name: 'flags', offset: '0x06–0x07', size: '2 bytes', type: 'uint16_t', role: 'Mode-specific and framing flags (e.g., keyframe, dirty-rect, or completion hints).' },
+    ext_len: { name: 'ext_len', offset: '0x08–0x0B', size: '4 bytes', type: 'uint32_t', role: 'Length in bytes of the optional mode extension header immediately following byte 0x3F.' },
+    payload_len: { name: 'payload_len', offset: '0x0C–0x0F', size: '4 bytes', type: 'uint32_t', role: 'Length in bytes of the frame payload following the extension header.' },
+    stream_id: { name: 'stream_id', offset: '0x10–0x13', size: '4 bytes', type: 'uint32_t', role: 'Packed routing key: [31:29] epoch | [28:16] scene | [15:8] head | [7:0] plane.' },
+    frame_seq: { name: 'frame_seq', offset: '0x14–0x17', size: '4 bytes', type: 'uint32_t', role: 'Monotonic 32-bit frame sequence counter for ordering and replay.' },
+    sink_cap_id: { name: 'sink_cap_id', offset: '0x18–0x1F', size: '8 bytes', type: 'uint64_t', role: 'Stateless capability token authorizing writes to the target display sink or actor.' },
+    pts_ns: { name: 'pts_ns', offset: '0x20–0x27', size: '8 bytes', type: 'uint64_t', role: 'Presentation / VSYNC timestamp in nanoseconds.' },
+    echo_frame_seq: { name: 'echo_frame_seq', offset: '0x28–0x2B', size: '4 bytes', type: 'uint32_t', role: 'Echoed sequence number enabling closed-loop pacing and latency measurement.' },
+    width: { name: 'width', offset: '0x2C–0x2D', size: '2 bytes', type: 'uint16_t', role: 'Surface or scanout width in pixels.' },
+    height: { name: 'height', offset: '0x2E–0x2F', size: '2 bytes', type: 'uint16_t', role: 'Surface or scanout height in pixels.' },
+    color: { name: 'color', offset: '0x30', size: '1 byte', type: 'uint8_t', role: 'Color space and pixel format tag.' },
+    tile: { name: 'tile', offset: '0x31', size: '1 byte', type: 'uint8_t', role: 'Tile size or codec encoding tag (e.g., delta tiles, AV1, HEVC).' },
+    seq_ext: { name: 'seq_ext', offset: '0x32–0x33', size: '2 bytes', type: 'uint16_t', role: 'Extended sequence or sub-frame index.' },
+    header_crc32: { name: 'header_crc32', offset: '0x34–0x37', size: '4 bytes', type: 'uint32_t', role: 'CRC32 integrity checksum computed over header bytes 0x00..0x33.' },
+    auth_tag64: { name: 'auth_tag64', offset: '0x38–0x3F', size: '8 bytes', type: 'uint64_t', role: 'Truncated SipHash-2-4 authentication tag covering the header.' }
+  };
+
+  const MODES = [
+    { hex: '0x01', name: 'UGDF_MODE_LOCAL_CMA', desc: 'Zero-copy local compositor flip' },
+    { hex: '0x02', name: 'UGDF_MODE_RDMA_QP', desc: 'GPUDirect RDMA / RoCEv2 / CXL collective' },
+    { hex: '0x03', name: 'UGDF_MODE_RISF_CMD', desc: 'WebGPU-Bin word-aligned command stream' },
+    { hex: '0x04', name: 'UGDF_MODE_RISF_SCANOUT', desc: 'Pixel / delta-tile / AV1 / HEVC scanout' },
+    { hex: '0x05', name: 'UGDF_MODE_HID_KEYMAP', desc: 'Fixed 16-byte tagged HID input events' },
+    { hex: '0x06', name: 'UGDF_MODE_TOPOLOGY_CTRL', desc: 'Multi-head outputs, EDID, mode switching' },
+    { hex: '0x07', name: 'UGDF_MODE_AUDIO_STREAM', desc: 'Bidirectional spatial audio streams' },
+    { hex: '0x08', name: 'UGDF_MODE_PERIPHERAL_IPC', desc: 'Zero-trust clipboard, DnD, peripheral IPC' }
+  ];
+
+  const inspName = document.getElementById('insp-name');
+  const inspRole = document.getElementById('insp-role');
+  const inspOffset = document.getElementById('insp-offset');
+  const inspSize = document.getElementById('insp-size');
+  const inspType = document.getElementById('insp-type');
+  const fieldButtons = Array.from(document.querySelectorAll('.field-btn'));
+
+  function selectField(key, roleOverride) {
+    const f = FIELDS[key];
+    if (!f) return;
+    fieldButtons.forEach((b) => b.classList.toggle('selected', b.dataset.field === key));
+    inspName.textContent = f.name;
+    inspRole.textContent = roleOverride || f.role;
+    inspOffset.textContent = f.offset;
+    inspSize.textContent = f.size;
+    inspType.textContent = f.type;
+  }
+
+  fieldButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-card.selected').forEach((m) => m.classList.remove('selected'));
+      selectField(btn.dataset.field);
+    });
+  });
+
+  selectField('magic');
+
+  const modeStrip = document.getElementById('mode-strip');
+  MODES.forEach((m) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'mode-card';
+    card.innerHTML = `<span class="mode-code">MODE ${m.hex}</span><span class="mode-name">${m.name}</span><span class="mode-desc">${m.desc}</span>`;
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.mode-card.selected').forEach((el) => el.classList.remove('selected'));
+      card.classList.add('selected');
+      selectField('mode', `Selected ${m.name} (${m.hex}): ${m.desc}.`);
+    });
+    modeStrip.appendChild(card);
+  });
+
+  const copyBtn = document.getElementById('copy-snippet');
+  const snippetRaw = `import { SectiumSurface } from 'react-native-ugdf';
+
+// Mounted as ElementKind.SURFACE (4) in UGDF_WM_SLAB_V1
+// Composited onto OsmiumCompositor with zero-copy ring flip
+export function BrowserWindow() {
+  return (
+    <SectiumSurface
+      url="sectium://newtab"
+      shellMode="lumi-ts-shell"
+    />
+  );
+}`;
+
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(snippetRaw);
+      copyBtn.textContent = 'Copied!';
+    } catch {
+      copyBtn.textContent = 'Select & copy';
+    }
+    setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
+  });
+})();
+</script>
+</body>
+</html>
