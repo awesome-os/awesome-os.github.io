@@ -57,6 +57,9 @@
         { "title": "Raw CAS v11 Index (JSON)", "href": "https://awesome-os.github.io/holo-v11/cas/v11/index.json", "desc": "Machine-readable CAS index feed." }
       ],
       "architecture": [
+        { "title": "UGDF Protocol Spec v1", "href": "https://github.com/awesome-os/UGDF", "tag": "Graphics ABI", "desc": "Universal Graphics dF specification, 64-byte frame header, lock-free ring, and flight recorder." },
+        { "title": "react-native-ugdf", "href": "https://github.com/awesome-os/react-native-ugdf", "tag": "UI Runtime", "desc": "React Native reconciler & primitives targeting UGDF / HyperScaler-WebGPU." },
+        { "title": "Osmium Compositor", "href": "https://github.com/awesome-os/Osmium", "tag": "Display", "desc": "Deterministic 2D/3D compositor over UGDF_WM_SLAB_V1 and SectiumSurface." },
         { "title": "4 Outer Zones & abi/boot.abi", "href": "https://github.com/awesome-os/buildchain/blob/main/docs/architecture/four-zones.md", "desc": "Zone 1 boot/, Zone 2 runtime OS, Zone 3 toolchain/, Zone 4 products/." },
         { "title": "Canonical Target Profiles", "href": "https://github.com/awesome-os/buildchain/tree/main/buildchain/toolchain/profiles", "desc": "x86_64-v3@dispatch, znver4@static, znver5@static, aarch64-v9a, riscv64-rva23." },
         { "title": "5 Universal abi/classes/*.abi", "href": "https://github.com/awesome-os/buildchain/tree/main/abi/classes", "desc": "block, packet, stream, gpu_scanout, and hid zero-copy contracts." },
