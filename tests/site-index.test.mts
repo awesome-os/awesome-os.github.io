@@ -28,7 +28,19 @@ test('build-site-index generates 5-link public nav, Engineering Zone, sorted Boo
   assert.ok(files['learn/index.html']?.includes('The White Dragon Book'));
   assert.ok(files['download/index.html']?.includes('/installer/'));
   assert.ok(files['engineering/index.html']?.includes('cas/v11/index.json'));
+  assert.ok(files['engineering/index.html']?.includes('80-repo cross-org DAG'));
+  assert.ok(files['engineering/index.html']?.includes('49 entries / 29 unique capabilities'));
+  assert.ok(files['engineering/index.html']?.includes('https://github.com/awesome-os/cap-uv-arena'));
+  assert.ok(files['engineering/index.html']?.includes('https://github.com/awesome-os/cap-b8g-wasi-web'));
+  assert.ok(files['index.html']?.includes('modern-glass'));
   assert.ok(files['b8g.app/index.html']?.includes('/b8g-app/index.html'));
+
+  const noPagesRepos = ['cap-labels', 'cap-noqtis', 'cap-forensic', 'cap-rkanary', 'cap-pacwiz', 'cap-t2-rivr'];
+  for (const [rel, html] of Object.entries(files)) {
+    for (const repo of noPagesRepos) {
+      assert.ok(!html.includes(`awesome-os.github.io/${repo}/`), `${rel} must not link to non-Pages repo ${repo}`);
+    }
+  }
 
   const paths = manifest.files.map((f) => f.path);
   const book = categorizeBookFiles(paths);

@@ -279,7 +279,7 @@ export function generateSiteFiles(config: SiteNavConfig, manifest: PagesManifest
       </div>
       <h2>Pick Your Starting Point</h2>
       ${renderCards([
-        { title: 'Try the Desktop', href: 'https://awesome-os.github.io/cap-desktop/', tag: 'Live', desc: 'Switch between Win3.11, Classic95, and Liquid Glass right in your browser.' },
+        { title: 'Try the Desktop', href: 'https://awesome-os.github.io/cap-desktop/', tag: 'Live', desc: 'cap-desktop & edition-desktop with aligned modern-glass shell mode and live Store links.' },
         { title: 'Play & Create', href: '/play/', tag: '3D & Games', desc: '3D sandboxes, world builder, Game DNA elements, and showcase videos.' },
         { title: 'Learn & Stories', href: '/learn/', tag: 'Kids & Books', desc: '116 stories for kids, 210 systems lessons, notebooks, and The White Dragon Book.' },
         { title: 'Download', href: '/download/', tag: 'Install', desc: 'Get the OS Installer, Sectium/Osmium Browser, or portable desktop previews.' },
