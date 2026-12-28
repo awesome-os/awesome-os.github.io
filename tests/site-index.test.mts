@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import {
@@ -33,6 +33,12 @@ test('build-site-index generates 5-link public nav, Engineering Zone, sorted Boo
   assert.ok(files['engineering/index.html']?.includes('https://github.com/awesome-os/cap-uv-arena'));
   assert.ok(files['engineering/index.html']?.includes('https://github.com/awesome-os/cap-b8g-wasi-web'));
   assert.ok(files['index.html']?.includes('modern-glass'));
+  assert.ok(files['index.html']?.includes('<link rel="icon" type="image/svg+xml" href="/assets/dragon-crest.svg" />'));
+  assert.ok(files['index.html']?.includes('property="og:image"'));
+  assert.ok(files['index.html']?.includes('geometry-only (no font)'));
+  assert.ok(existsSync(join(root, 'assets', 'dragon-crest.svg')), 'missing assets/dragon-crest.svg');
+  assert.ok(existsSync(join(root, 'assets', 'ugdf-render.png')), 'missing assets/ugdf-render.png');
+  assert.ok(existsSync(join(root, 'assets', 'ugdf-render-native.png')), 'missing assets/ugdf-render-native.png');
   assert.ok(files['b8g.app/index.html']?.includes('/b8g-app/index.html'));
 
   const noPagesRepos = ['cap-labels', 'cap-noqtis', 'cap-forensic', 'cap-rkanary', 'cap-pacwiz', 'cap-t2-rivr'];
