@@ -16,6 +16,7 @@
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderDesktopHomeHtml } from './desktop-home.mts';
 
 export interface NavItem {
   id: string;
@@ -255,37 +256,7 @@ export function generateSiteFiles(config: SiteNavConfig, manifest: PagesManifest
   const book = categorizeBookFiles(paths);
   const blog = categorizeBlogFiles(paths);
 
-  const rootHtml = pageShell({
-    title: 'Home',
-    activeNav: '',
-    eyebrow: 'Open Desktop & Learning Ecosystem',
-    heading: 'A fast, honest desktop you can try right in your browser.',
-    lead: 'Explore a live desktop, play 3D worlds, read stories for curious minds, or dive into the full Chromium + V8 savings & systems engineering hub.',
-    body: `
-      <div class="hero">
-        <div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://awesome-os.github.io/cap-desktop/">Try Live Desktop</a>
-            <a class="btn btn-secondary" href="/download/">Download Installer &amp; Browser</a>
-            <a class="btn btn-secondary" href="/engineering/chromium-v8-savings.html">Chromium + V8 Savings →</a>
-          </div>
-          <p style="color:#94a3b8;font-size:15px;margin:0">
-            One shared Chromium + V8 core powering browsers, desktop apps, and 3D worlds — with the original architecture showcase, DLL savings, and ROI proofs preserved inside the <a href="/engineering/" style="color:#7dd3fc">Engineering Zone</a>.
-          </p>
-        </div>
-        <div class="hero-art">
-          <img src="/assets/dragon-crest.svg" alt="Awesome-OS White Dragon Crest" />
-        </div>
-      </div>
-      <h2>Pick Your Starting Point</h2>
-      ${renderCards([
-        { title: 'Try the Desktop', href: 'https://awesome-os.github.io/cap-desktop/', tag: 'Live', desc: 'cap-desktop & edition-desktop with aligned modern-glass shell mode and live Store links.' },
-        { title: 'Play & Create', href: '/play/', tag: '3D & Games', desc: '3D sandboxes, world builder, Game DNA elements, and showcase videos.' },
-        { title: 'Learn & Stories', href: '/learn/', tag: 'Kids & Books', desc: '116 stories for kids, 210 systems lessons, notebooks, and The White Dragon Book.' },
-        { title: 'Download', href: '/download/', tag: 'Install', desc: 'Get the OS Installer, Sectium/Osmium Browser, or portable desktop previews.' },
-      ])}
-    `,
-  });
+  const rootHtml = renderDesktopHomeHtml();
 
   const playHtml = pageShell({
     title: 'Play & Create',
