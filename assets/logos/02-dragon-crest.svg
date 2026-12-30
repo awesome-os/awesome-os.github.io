@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="dc-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="dc-white" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <!-- Hexagonal Crest Frame -->
+  <polygon points="128,14 232,74 232,182 128,242 24,182 24,74" fill="#0b0e14" stroke="url(#dc-edge)" stroke-width="6"/>
+  <polygon points="128,28 220,81 220,175 128,228 36,175 36,81" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Minimalist White Dragon Profile (5 bold geometric planes) -->
+  <path d="M84,188 L88,128 L66,94 L108,104 L118,62 L144,96 L186,98 L194,116 L160,126 L184,148 L142,148 L128,176 L112,158 Z" fill="url(#dc-white)"/>
+  <!-- Winged Crest Fin -->
+  <polygon points="88,128 54,142 74,112" fill="#38bdf8"/>
+  <!-- Sleek Jaw Shadow -->
+  <polygon points="142,148 160,126 194,116 178,134" fill="#0b0e14" fill-opacity="0.35"/>
+  <!-- Bright Cyan Dragon Eye -->
+  <polygon points="134,110 156,112 146,122" fill="#38bdf8"/>
+</svg>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Awesome-OS — Complete Vector Logo Kit (9 SVGs)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #070a10; color: #e6edf6; font: 14px/1.5 system-ui, -apple-system, sans-serif; padding: 36px 24px 64px; min-height: 100vh; }
+    header { max-width: 1120px; margin: 0 auto 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    h1 { font: 700 20px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .sub { color: #8b9bb5; font-size: 13px; }
+    .bar { display: flex; gap: 6px; }
+    .btn { background: #111622; color: #e6edf6; border: 1px solid #243047; padding: 6px 12px; border-radius: 7px; font: 12px ui-monospace, monospace; cursor: pointer; }
+    .btn.active { border-color: #38bdf8; color: #38bdf8; }
+    .grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card { background: #0b0e14; border: 1px solid #243047; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .stage { padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; background: #0b0e14; transition: background .15s; }
+    body.bg-light .stage { background: #f1f5f9; }
+    body.bg-grid .stage {
+      background-color: #131926;
+      background-image:
+        linear-gradient(45deg, #1e293b 25%, transparent 25%),
+        linear-gradient(-45deg, #1e293b 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1e293b 75%),
+        linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+    }
+    .stage img.main { width: 176px; height: 176px; display: block; }
+    .sizes { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-radius: 8px; background: rgba(17,22,34,.85); border: 1px solid #1e293b; }
+    .sizes img.s48 { width: 48px; height: 48px; }
+    .sizes img.s24 { width: 24px; height: 24px; }
+    .sizes img.s16 { width: 16px; height: 16px; }
+    .meta { padding: 14px 18px 18px; border-top: 1px solid #1e293b; display: flex; flex-direction: column; gap: 6px; }
+    .label { font: 700 13px ui-monospace, monospace; letter-spacing: .06em; color: #38bdf8; }
+    .desc { font-size: 12px; color: #8b9bb5; }
+    .links { margin-top: 6px; display: flex; gap: 8px; }
+    .links a { font: 11px ui-monospace, monospace; color: #e6edf6; text-decoration: none; border: 1px solid #243047; padding: 4px 9px; border-radius: 6px; }
+    .links a:hover { border-color: #38bdf8; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Awesome-OS — Vector Logo Kit (9 SVGs)</h1>
+      <div class="sub">Zero-dependency standalone SVGs · previewed at 176px, 48px, 24px &amp; 16px favicon scale</div>
+    </div>
+    <div class="bar">
+      <button class="btn active" data-bg="dark">Dark</button>
+      <button class="btn" data-bg="light">Light</button>
+      <button class="btn" data-bg="grid">Grid</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const LOGOS = [
+      ['01-crystal-a.svg', '01 · CRYSTAL A', 'Primary Awesome-OS mark: isometric Osmium hexagon + negative-space A.'],
+      ['02-dragon-crest.svg', '02 · DRAGON CREST', 'Minimalist white dragon crest (sister mark to Stealify\'s Vampire Lumi).'],
+      ['03-os76-triplet.svg', '03 · OS 76 / TRIPLET', 'Periodic-table tile Os 76 + 3-part SemVer-Triplet bars (abi · sig · impl).'],
+      ['04-ugdf.svg', '04 · UGDF', 'Universal graphics frame: dual overlapping wire & GPU/codec planes.'],
+      ['05-osmium.svg', '05 · OSMIUM', 'Layered 2D/3D compositor planes inside a crisp crystal diamond.'],
+      ['06-win-omarchy.svg', '06 · WIN-OMARCHY', '4-pane Hyprland/Win32 tiled grid with waybar dots & zero-copy bar.'],
+      ['07-agent-platform.svg', '07 · AGENT PLATFORM', 'SpinWaveMoE phase rings + Top-K routed expert nodes.'],
+      ['08-infra-dag.svg', '08 · INFRA & RADAR', 'Acyclic 3-depth dependency DAG & automated ecosystem pulse.'],
+      ['09-user-interfaces.svg', '09 · USER INTERFACES', 'Zero-Vite editable frame + inspector sliders (<feega-studio>).'],
+    ];
+    const grid = document.getElementById('grid');
+    grid.innerHTML = LOGOS.map(([file, label, desc]) => `
+      <div class="card">
+        <div class="stage">
+          <img class="main" src="./${file}" alt="${label}" />
+          <div class="sizes">
+            <img class="s48" src="./${file}" alt="" />
+            <img class="s24" src="./${file}" alt="" />
+            <img class="s16" src="./${file}" alt="" />
+          </div>
+        </div>
+        <div class="meta">
+          <div class="label">${label}</div>
+          <div class="desc">${desc}</div>
+          <div class="links">
+            <a href="./${file}" target="_blank">Open SVG</a>
+            <a href="./${file}" download="${file}">Download</a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    document.querySelectorAll('[data-bg]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-bg]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('bg-light', 'bg-grid');
+        if (btn.dataset.bg === 'light') document.body.classList.add('bg-light');
+        if (btn.dataset.bg === 'grid') document.body.classList.add('bg-grid');
+      });
+    });
+  </script>
+</body>
+</html>

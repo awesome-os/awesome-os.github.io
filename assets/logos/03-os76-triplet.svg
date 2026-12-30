@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <!-- Chamfered Periodic-Table Element Tile -->
+  <polygon points="36,16 220,16 240,36 240,220 220,240 36,240 16,220 16,36" fill="#0b0e14" stroke="#38bdf8" stroke-width="5"/>
+  <!-- Subtle Inner Frame -->
+  <polygon points="44,28 212,28 228,44 228,212 212,228 44,228 28,212 28,44" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Atomic Number 76 -->
+  <text x="48" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="28" fill="#38bdf8">76</text>
+  <!-- Small Triplet Dot Status (abi · sig · impl) -->
+  <circle cx="176" cy="58" r="7" fill="#e6edf6"/>
+  <circle cx="196" cy="58" r="7" fill="#38bdf8"/>
+  <circle cx="216" cy="58" r="7" fill="#22c55e"/>
+  <!-- Symbol: Os -->
+  <text x="128" y="156" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="104" letter-spacing="-3" fill="#e6edf6">Os</text>
+  <!-- Triplet Bars (abi · sig · impl) -->
+  <rect x="48" y="182" width="50" height="12" rx="4" fill="#e6edf6"/>
+  <rect x="104" y="182" width="50" height="12" rx="4" fill="#38bdf8"/>
+  <rect x="160" y="182" width="48" height="12" rx="4" fill="#22c55e"/>
+  <text x="128" y="214" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" font-size="15" letter-spacing="3" fill="#94a3b8">AWESOME-OS</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="#0b0e14" stroke="#1e293b" stroke-width="4"/>
+  <!-- SpinWave Phase Rings -->
+  <circle cx="128" cy="128" r="82" stroke="#1e293b" stroke-width="4"/>
+  <circle cx="128" cy="128" r="56" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="4" stroke-dasharray="14 10"/>
+  <!-- MoE Routing Lines -->
+  <g stroke="#e6edf6" stroke-width="4" stroke-linecap="round">
+    <line x1="128" y1="128" x2="128" y2="52"/>
+    <line x1="128" y1="128" x2="194" y2="166"/>
+    <line x1="128" y1="128" x2="62" y2="166"/>
+  </g>
+  <!-- Expert Nodes -->
+  <circle cx="128" cy="52" r="14" fill="#38bdf8"/>
+  <circle cx="194" cy="166" r="14" fill="#22c55e"/>
+  <circle cx="62" cy="166" r="14" fill="#e6edf6"/>
+  <!-- Central Core -->
+  <circle cx="128" cy="128" r="20" fill="#0b0e14" stroke="#38bdf8" stroke-width="6"/>
+  <circle cx="128" cy="128" r="7" fill="#22c55e"/>
+</svg>

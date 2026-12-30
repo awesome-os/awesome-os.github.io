@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="#0b0e14" stroke="#1e293b" stroke-width="4"/>
+  <!-- Acyclic DAG Edges -->
+  <g stroke="#38bdf8" stroke-width="6" stroke-linecap="round">
+    <line x1="64" y1="128" x2="128" y2="72"/>
+    <line x1="64" y1="128" x2="128" y2="184"/>
+    <line x1="128" y1="72" x2="192" y2="128"/>
+    <line x1="128" y1="184" x2="192" y2="128"/>
+    <line x1="128" y1="72" x2="128" y2="184" stroke="#22c55e" stroke-dasharray="10 8"/>
+  </g>
+  <!-- Depth Nodes -->
+  <circle cx="64" cy="128" r="18" fill="#0b0e14" stroke="#e6edf6" stroke-width="6"/>
+  <circle cx="128" cy="72" r="18" fill="#0b0e14" stroke="#38bdf8" stroke-width="6"/>
+  <circle cx="128" cy="184" r="18" fill="#0b0e14" stroke="#38bdf8" stroke-width="6"/>
+  <circle cx="192" cy="128" r="20" fill="#22c55e"/>
+</svg>
