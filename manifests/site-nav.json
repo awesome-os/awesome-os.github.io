@@ -31,6 +31,7 @@
       { "title": "Sectium / Osmium Browser", "href": "https://awesome-os.github.io/cap-sectium-browser/", "tag": "Browser", "desc": "Sovereign Chromium-derived browser with the Lumi TS shell." },
       { "title": "Osmium Browser Releases", "href": "https://github.com/awesome-os/osmium-browser/releases", "tag": "Binaries", "desc": "Compiled Windows x64 and Linux x64 runtimes with SHA-256 sums." },
       { "title": "Win-Omarchy Desktop ZIP", "href": "https://github.com/awesome-os/win-omarchy/releases/latest/download/win-omarchy-win64.zip", "tag": "Windows", "desc": "Portable Windows desktop preview archive aligned with the UGDF / Osmium / cap-vm-primitives 3-profile transport contract and fail-closed SHA-256 verification." },
+      { "title": "Chromium Baseline (Holo v11)", "href": "https://github.com/awesome-os/chromium-baseline/releases/tag/v11-chromium-baseline-latest", "tag": "Linux x64", "desc": "Standalone Holo v11 tarball, manifest, and SHA-512 sums consolidating V8, Blink, Skia, Dawn, libuv, and Node." },
       { "title": "Live Browser Desktop (cap-desktop & edition-desktop)", "href": "https://awesome-os.github.io/cap-desktop/", "tag": "No Install", "desc": "Aligned modern-glass shell mode with Win3.11, Classic95, and live Store links right in your browser." }
     ],
     "learn": {
@@ -52,6 +53,7 @@
         { "title": "Central RELEASES.md", "href": "https://github.com/awesome-os/infra/blob/main/RELEASES.md", "desc": "All 21 repos, 56 releases, and 916 assets mapped to SemVer-Triplets." },
         { "title": "DLL / Shard Version Ledger", "href": "https://github.com/awesome-os/infra/blob/main/manifests/dll-versions.json", "desc": "671 SHA-256-pinned binaries and layers across platforms." },
         { "title": "Capability Registry", "href": "https://awesome-os.github.io/capability-registry/", "tag": "49 Entries", "desc": "Searchable capability catalog covering 49 entries / 29 unique capabilities and mirrors." },
+        { "title": "cap-analytics (Zero-PHP)", "href": "https://github.com/awesome-os/cap-analytics", "tag": "Analytics", "desc": "Clean-room Apache-2.0 Matomo 6.x-dev wire-compatible tracker backed by node:sqlite WAL." },
         { "title": "Holo v11 Oversight", "href": "https://awesome-os.github.io/holo-v11/oversight.html", "desc": "Auditable SHA-512 lockfiles and CAS Q-Self proofs." },
         { "title": "Cap Oversight", "href": "https://awesome-os.github.io/cap-oversight/", "desc": "Runtime telemetry and verification view." },
         { "title": "Raw CAS v11 Index (JSON)", "href": "https://awesome-os.github.io/holo-v11/cas/v11/index.json", "desc": "Machine-readable CAS index feed." }
@@ -67,6 +69,7 @@
         { "title": "5 Universal abi/classes/*.abi", "href": "https://github.com/awesome-os/buildchain/tree/main/abi/classes", "desc": "block, packet, stream, gpu_scanout, and hid zero-copy contracts." },
         { "title": "cap-uv-arena", "href": "https://github.com/awesome-os/cap-uv-arena", "tag": "WASI", "desc": "WASI Preview 1 unified entrypoint + C11 shim for portable arena runtimes." },
         { "title": "cap-b8g-wasi-web", "href": "https://github.com/awesome-os/cap-b8g-wasi-web", "tag": "Web Host", "desc": "Zero-node:* browser and Web Worker WASI host." },
+        { "title": "stealify/node (v0.1.0)", "href": "https://github.com/stealify/node/releases/tag/v0.1.0", "tag": "Bridge", "desc": "Standalone N-API bridge and module.registerHooks() resolver with SHA-256 sums and SemVer-Triplet manifest." },
         { "title": "cap-desktop & edition-desktop", "href": "https://awesome-os.github.io/cap-desktop/", "tag": "Desktop", "desc": "Aligned modern-glass shell mode with live Store links." },
         { "title": "plane-guard.mts", "href": "https://github.com/awesome-os/buildchain/blob/main/buildchain/toolchain/plane-guard.mts", "desc": "Mechanical import boundary checker across abi, bus, drivers, core, policy." }
       ],
