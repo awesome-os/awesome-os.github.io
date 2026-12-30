@@ -30,7 +30,7 @@
       { "title": "OS Installer", "href": "https://awesome-os.github.io/installer/", "tag": "Recommended", "desc": "Declarative installer with verified Ed25519 + SHA-512 bundles." },
       { "title": "Sectium / Osmium Browser", "href": "https://awesome-os.github.io/cap-sectium-browser/", "tag": "Browser", "desc": "Sovereign Chromium-derived browser with the Lumi TS shell." },
       { "title": "Osmium Browser Releases", "href": "https://github.com/awesome-os/osmium-browser/releases", "tag": "Binaries", "desc": "Compiled Windows x64 and Linux x64 runtimes with SHA-256 sums." },
-      { "title": "Win-Omarchy Desktop ZIP", "href": "https://github.com/awesome-os/win-omarchy/releases/latest/download/win-omarchy-win64.zip", "tag": "Windows", "desc": "Portable Windows desktop preview archive." },
+      { "title": "Win-Omarchy Desktop ZIP", "href": "https://github.com/awesome-os/win-omarchy/releases/latest/download/win-omarchy-win64.zip", "tag": "Windows", "desc": "Portable Windows desktop preview archive aligned with the UGDF / Osmium / cap-vm-primitives 3-profile transport contract and fail-closed SHA-256 verification." },
       { "title": "Live Browser Desktop (cap-desktop & edition-desktop)", "href": "https://awesome-os.github.io/cap-desktop/", "tag": "No Install", "desc": "Aligned modern-glass shell mode with Win3.11, Classic95, and live Store links right in your browser." }
     ],
     "learn": {
@@ -58,8 +58,10 @@
       ],
       "architecture": [
         { "title": "UGDF Protocol Spec v1", "href": "/engineering/ugdf.html", "tag": "Graphics ABI", "desc": "Universal Graphics dF specification, 64-byte frame header, lock-free ring, and flight recorder." },
+        { "title": "UGDF", "href": "https://github.com/awesome-os/UGDF", "tag": "Core Repo", "desc": "Universal Graphics Display Format repository and reference contracts." },
+        { "title": "UI Catalog (ide-feega / <feega-studio>)", "href": "https://awesome-os.github.io/user-interfaces/", "tag": "UI Catalog", "desc": "Zero-Vite CustomElements catalog with an Osmium-compatible PWA manifest." },
         { "title": "react-native-ugdf", "href": "https://github.com/awesome-os/react-native-ugdf", "tag": "UI Runtime", "desc": "React Native reconciler & primitives targeting UGDF / HyperScaler-WebGPU." },
-        { "title": "Osmium Compositor", "href": "https://github.com/awesome-os/Osmium", "tag": "Display", "desc": "Deterministic 2D/3D compositor over UGDF_WM_SLAB_V1 and SectiumSurface." },
+        { "title": "Osmium Compositor", "href": "https://github.com/awesome-os/Osmium", "tag": "Display", "desc": "Deterministic 2D/3D compositor over UGDF_WM_SLAB_V1 and SectiumSurface, including the Osmium Web Sink." },
         { "title": "4 Outer Zones & abi/boot.abi", "href": "https://github.com/awesome-os/buildchain/blob/main/docs/architecture/four-zones.md", "desc": "Zone 1 boot/, Zone 2 runtime OS, Zone 3 toolchain/, Zone 4 products/." },
         { "title": "Canonical Target Profiles", "href": "https://github.com/awesome-os/buildchain/tree/main/buildchain/toolchain/profiles", "desc": "x86_64-v3@dispatch, znver4@static, znver5@static, aarch64-v9a, riscv64-rva23." },
         { "title": "5 Universal abi/classes/*.abi", "href": "https://github.com/awesome-os/buildchain/tree/main/abi/classes", "desc": "block, packet, stream, gpu_scanout, and hid zero-copy contracts." },
