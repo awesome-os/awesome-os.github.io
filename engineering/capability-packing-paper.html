@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Post-von-Neumann Capability Packing — Awesome-OS Paper</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logos/01-crystal-a.svg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0b0e14; color: #e6edf6; font: 16px/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif; padding: 32px 20px 72px; }
+    main { max-width: 860px; margin: 0 auto; }
+    nav { margin-bottom: 24px; font: 13px ui-monospace, monospace; }
+    nav a { color: #38bdf8; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    h1 { font-size: 30px; line-height: 1.25; margin-bottom: 10px; }
+    h2 { font-size: 21px; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #243047; color: #f8fafc; }
+    h3 { font-size: 16px; margin: 20px 0 8px; color: #38bdf8; }
+    p, li { color: #cbd5e1; margin-bottom: 12px; }
+    ul, ol { padding-left: 22px; margin-bottom: 14px; }
+    blockquote { border-left: 3px solid #38bdf8; background: #111622; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0 22px; color: #e6edf6; }
+    code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: #161d2e; color: #7dd3fc; padding: 2px 6px; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+    th, td { border: 1px solid #243047; padding: 10px 12px; text-align: left; }
+    th { background: #111622; color: #f8fafc; }
+    tr:nth-child(even) { background: rgba(255,255,255,.02); }
+    a { color: #38bdf8; }
+    .meta { font: 12px ui-monospace, monospace; color: #8b9bb5; margin-bottom: 20px; }
+    .cta { display: inline-block; margin-top: 8px; padding: 8px 14px; border: 1px solid #38bdf8; border-radius: 8px; text-decoration: none; font: 13px ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="/">← Awesome-OS</a> · <a href="/engineering/">Engineering</a> · <a href="/infra/">Org DAG</a> · <a href="/assets/logos/">Logo Kit</a></nav>
+    <h1>Post-von-Neumann Capability Packing: Safe, Verifiable Synthesized Decompression and Hardware-Grounded Agent Execution in Awesome-OS</h1>
+    <div class="meta">Draft Technical Paper · 2026-12-30 · <a href="https://github.com/awesome-os/agent-platform/blob/main/research/capability-packing-paper.md">Markdown Source ↗</a></div>
+
+    <blockquote><strong>Honesty Contract:</strong> Every metric, commit hash, test count, and hardware probe reported here was executed and verified on real hardware or GitHub Actions CI on 2026-12-29–30. Unbuilt layers are explicitly listed as limitations.</blockquote>
+
+    <h2>Abstract</h2>
+    <p>Recent work (<em>"Data Compression via Coding Agents"</em>, Yaniv Leviathan, Google Research, <code>arXiv:2612.43157</code>, Dec 2026) showed autonomous coding agents can synthesize self-contained decompressor programs that cut aggregate compressed size by <strong>23.7%</strong> against an oracle of 18 compressors while decoding <strong>5.1× faster</strong>. Deploying synthesized decompressors inside a real OS or CAS leaves two systems gaps: <strong>execution safety</strong> and <strong>reproducible provenance</strong>.</p>
+    <p><strong>Awesome-OS</strong> closes both with <strong><code>cas-synth/v1</code></strong> (explicit <code>cas.decode</code> capability tokens, empty-import <code>wasm32-zero-import</code> isolation, hard <code>maxOutputBytes</code>/<code>maxDecodeMs</code> caps, fail-closed <code>SHA-512</code> checks, and automatic MDL gating against <code>deflate</code> L9), unified with <code>SemVer-Triplet</code> pinning (<code>0.0.0-t&lt;abi8&gt;.&lt;sig8&gt;.&lt;impl8&gt;.0</code>), an 82-repo DAG (<code>67/67</code> sealed ABIs), <code>agent-cap/v1</code> CLI + stdio MCP, and <code>training-payload/v1</code> TTL-leased training distribution.</p>
+
+    <h2>Verified Empirical Results (2026-12-29–30)</h2>
+    <table>
+      <thead><tr><th>Component / Experiment</th><th>Commit</th><th>Environment</th><th>Measured Result</th></tr></thead>
+      <tbody>
+        <tr><td><code>cas-synth/v1</code> vs <code>deflate</code> L9</td><td><code>6a3c510</code></td><td>Node.js <code>v27</code></td><td><strong>&gt; 100×</strong> vs raw; strictly beats <code>deflate</code> L9; scope/cap/SHA-512 denials pass (<code>4.9 ms</code>)</td></tr>
+        <tr><td><code>training-worker.mts</code> (<code>SpinWaveMoE</code>)</td><td><code>54d12b6</code></td><td><code>win11-x64-dev</code></td><td><strong>PROMOTED</strong>: <code>val = 100% (4/4)</code>, <code>.b8p = 9,844 B</code>, <code>0.0099 s</code>; <code>LEASE_BUSY</code> enforced</td></tr>
+        <tr><td><code>UGDF</code> CUDA / NVDEC / NVENC probe</td><td><code>34c5a45</code> / <code>f0c4fce</code></td><td>Win 11 &amp; WSL2 (<code>RTX 4060 Ti</code>)</td><td><strong><code>isHardwareCodec: true</code></strong> on both OSes (NVENC <code>13.1</code>, NVDEC H.264+HEVC, zero FFmpeg)</td></tr>
+        <tr><td><code>agent-platform</code> full suite</td><td><code>8755ed3</code></td><td><code>win11-x64-dev</code> + CI</td><td><strong>179/179 pass</strong> (41 suites, <code>23.4 s</code>); <code>SpinWaveMoE</code> <code>95.8%</code> val</td></tr>
+        <tr><td><code>awesome-os/infra</code> DAG &amp; Radar</td><td><code>2e1dfb2</code></td><td>CI + local</td><td>82 repos, <code>67/67</code> sealed ABIs, <code>coupled=0</code>, <strong>44/44 pass</strong>; radar tracks 226 + 426 repos</td></tr>
+        <tr><td><code>Osmium</code> + <code>win-omarchy</code></td><td><code>bb93bd0</code> / <code>1dd4807</code></td><td>CI + local</td><td><code>Osmium</code> <strong>23/23 pass</strong> (WebRTC + <code>mtls-gate</code>); <code>win-omarchy</code> <strong>8/8 pass</strong> (<code>0x53485649</code> ring)</td></tr>
+        <tr><td><code>cap-chromium-content</code> ABI shim</td><td><code>661be07</code></td><td>9-arch CI + Win</td><td>9 <code>sectium_*</code> entrypoints (<code>146 KB</code>), <strong>18/18 pass</strong>, honest <code>isNativeBrowser: false</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Honest Limitations</h2>
+    <ul>
+      <li>No full Canterbury or Silesia corpus synthesis benchmark run yet.</li>
+      <li>Untrusted third-party decoders must use <code>decodeWasmZeroImport()</code> or an isolated Worker/OS sandbox.</li>
+      <li>Live NVENC→WebRTC→WebCodecs media loop and real Blink/V8 <code>//content:content</code> (<code>isNativeBrowser: true</code>) remain future work.</li>
+      <li>Planetary-scale weight storage requires multi-region S3/R2/LAN mirrors beyond GitHub Releases.</li>
+    </ul>
+
+    <p><a class="cta" href="https://github.com/awesome-os/agent-platform/blob/main/research/capability-packing-paper.md">Read Full Markdown Paper on GitHub ↗</a></p>
+  </main>
+</body>
+</html>

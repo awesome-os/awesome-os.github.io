@@ -71,6 +71,8 @@
         { "title": "plane-guard.mts", "href": "https://github.com/awesome-os/buildchain/blob/main/buildchain/toolchain/plane-guard.mts", "desc": "Mechanical import boundary checker across abi, bus, drivers, core, policy." }
       ],
       "labs": [
+        { "title": "Paper: Capability Packing & cas-synth/v1", "href": "/engineering/capability-packing-paper.html", "desc": "Extending arXiv:2612.43157 with capability-gated decompression, SemVer-Triplet pinning, and agent-cap/v1." },
+        { "title": "Vector Logo Kit (9 SVGs)", "href": "/assets/logos/", "desc": "Standalone SVG brand marks for Awesome-OS, UGDF, Osmium, Win-Omarchy, Agent Platform, and Infra." },
         { "title": "Agent Platform", "href": "https://awesome-os.github.io/agent-platform/", "desc": "LLM & LoRA Studio, AtlasKV, MCP/A2A, and research." },
         { "title": "Architecture Demos", "href": "https://awesome-os.github.io/demos/", "desc": "PDP-11/40, Phosphor 3D Task Manager, and VisBuf/ORCA/3DGS." },
         { "title": "Evidence & Formal Proofs", "href": "/blog/evidence/index.html", "desc": "Benchmarks, scaling math, and security formal proofs." }
